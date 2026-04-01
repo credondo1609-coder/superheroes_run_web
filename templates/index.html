@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SUPERHEROES RUN - Entrega Kits</title>
+    <style>
+        body { font-family: Arial; padding: 20px; background:#f2f2f2; }
+        .container { max-width: 500px; margin:auto; background:white; padding:20px; border-radius:10px; }
+        input, select, button { width: 100%; padding:10px; margin:5px 0; font-size:16px; }
+        button { background:#28a745; color:white; border:none; cursor:pointer; }
+        .flash { color:red; }
+        .stats { margin-top:20px; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h2>Entrega de Kits</h2>
+
+    {% with messages = get_flashed_messages() %}
+      {% if messages %}
+        <ul class="flash">
+          {% for msg in messages %}
+            <li>{{ msg }}</li>
+          {% endfor %}
+        </ul>
+      {% endif %}
+    {% endwith %}
+
+    <form method="POST">
+        Documento: <input type="text" name="documento" required>
+        Número de corredor: <input type="number" name="numero" min="1" max="200" required>
+        Mesa:
+        <select name="mesa">
+            <option>Mesa 1</option>
+            <option>Mesa 2</option>
+            <option>Mesa 3</option>
+        </select>
+        <button type="submit">Entregar Kit</button>
+    </form>
+
+    <div class="stats">
+        <p>Kits entregados: {{ entregados }} / {{ total }}</p>
+        <h4>Camisetas entregadas por talla:</h4>
+        <ul>
+            {% for talla, count in tallas.items() %}
+                <li>{{ talla }}: {{ count }}</li>
+            {% endfor %}
+        </ul>
+    </div>
+</div>
+</body>
+</html>
